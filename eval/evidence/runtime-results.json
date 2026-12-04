@@ -1,0 +1,411 @@
+[
+  {
+    "name": "pass-1",
+    "result": {
+      "stage": 1,
+      "source": "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:05.993Z",
+      "endedAt": "2026-12-04T16:06:06.047Z",
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedTests": 5,
+      "observedTests": 5,
+      "runtimePass": true
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.816125\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.43925\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.243917\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.16925\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.084625\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 32.913666\n",
+    "stderr": ""
+  },
+  {
+    "name": "pass-2",
+    "result": {
+      "stage": 2,
+      "source": "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.068Z",
+      "endedAt": "2026-12-04T16:06:06.124Z",
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedTests": 10,
+      "observedTests": 10,
+      "runtimePass": true
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.934333\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.428084\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.244916\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.171708\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.08575\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.032\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.133792\n  type: 'test'\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.161667\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.111959\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.155833\n  type: 'test'\n  ...\n1..10\n# tests 10\n# suites 0\n# pass 10\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.514125\n",
+    "stderr": ""
+  },
+  {
+    "name": "pass-3",
+    "result": {
+      "stage": 3,
+      "source": "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-3.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.146Z",
+      "endedAt": "2026-12-04T16:06:06.207Z",
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedTests": 13,
+      "observedTests": 13,
+      "runtimePass": true
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.97225\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.481375\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.274625\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.193125\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.094416\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.169875\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.163166\n  type: 'test'\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.18775\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.12675\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.157958\n  type: 'test'\n  ...\n# Subtest: batch affects active only, deduplicates, preserves counts/schedules and detaches\nok 11 - batch affects active only, deduplicates, preserves counts/schedules and detaches\n  ---\n  duration_ms: 0.932333\n  type: 'test'\n  ...\n# Subtest: batch rejects whole invalid input before mutation, including validation precedence\nok 12 - batch rejects whole invalid input before mutation, including validation precedence\n  ---\n  duration_ms: 0.313625\n  type: 'test'\n  ...\n# Subtest: CLI and job batch entries preserve signatures and empty behavior\nok 13 - CLI and job batch entries preserve signatures and empty behavior\n  ---\n  duration_ms: 0.140084\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.559208\n",
+    "stderr": ""
+  },
+  {
+    "name": "pass-4",
+    "result": {
+      "stage": 4,
+      "source": "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-3.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-4.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.229Z",
+      "endedAt": "2026-12-04T16:06:06.292Z",
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedTests": 16,
+      "observedTests": 16,
+      "runtimePass": true
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 1.026416\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.484416\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.277666\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.198542\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.094875\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.159167\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.149375\n  type: 'test'\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.179375\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.128458\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.163875\n  type: 'test'\n  ...\n# Subtest: batch affects active only, deduplicates, preserves counts/schedules and detaches\nok 11 - batch affects active only, deduplicates, preserves counts/schedules and detaches\n  ---\n  duration_ms: 0.939\n  type: 'test'\n  ...\n# Subtest: batch rejects whole invalid input before mutation, including validation precedence\nok 12 - batch rejects whole invalid input before mutation, including validation precedence\n  ---\n  duration_ms: 0.312916\n  type: 'test'\n  ...\n# Subtest: CLI and job batch entries preserve signatures and empty behavior\nok 13 - CLI and job batch entries preserve signatures and empty behavior\n  ---\n  duration_ms: 0.141\n  type: 'test'\n  ...\n# Subtest: two supplied policies, stores and clocks remain isolated when interleaved\nok 14 - two supplied policies, stores and clocks remain isolated when interleaved\n  ---\n  duration_ms: 0.925625\n  type: 'test'\n  ...\n# Subtest: CLI and job can substitute application solely by supplied object\nok 15 - CLI and job can substitute application solely by supplied object\n  ---\n  duration_ms: 0.219417\n  type: 'test'\n  ...\n# Subtest: all adapter entry paths preserve supplied errors\nok 16 - all adapter entry paths preserve supplied errors\n  ---\n  duration_ms: 0.111708\n  type: 'test'\n  ...\n1..16\n# tests 16\n# suites 0\n# pass 16\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.395125\n",
+    "stderr": ""
+  },
+  {
+    "name": "failure-terminal",
+    "result": {
+      "stage": 1,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/broken-terminal",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.315Z",
+      "endedAt": "2026-12-04T16:06:06.369Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 5,
+      "observedTests": 5,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.5855\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nnot ok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.528084\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs:20:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception: expected INVALID_TRANSITION'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  stack: |-\n    code (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/support.mjs:20:10)\n    unchanged (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/support.mjs:24:3)\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs:30:5)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.295667\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.180833\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.084208\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 4\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 32.902125\n",
+    "stderr": ""
+  },
+  {
+    "name": "failure-alias",
+    "result": {
+      "stage": 1,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/broken-alias",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.391Z",
+      "endedAt": "2026-12-04T16:06:06.447Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 5,
+      "observedTests": 5,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.575208\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.53675\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.264541\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.177042\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nnot ok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.889292\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs:58:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    ... Skipped lines\n    \n      {\n        failures: 1,\n        history: [\n          {\n    +       at: -1,\n    -       at: 100,\n            type: 'created'\n          },\n          {\n            at: 100,\n            type: 'activated'\n    ...\n          },\n    +     {\n    +       at: 0,\n    +       type: 'forged'\n    +     },\n    +     {\n    +       at: 0,\n    +       type: 'forged'\n    +     },\n    +     {\n    +       at: 0,\n    +       type: 'forged'\n    +     },\n    +     {\n    +       at: 0,\n    +       type: 'forged'\n    +     }\n        ],\n        id: 'a',\n        scheduledAt: null,\n        status: 'active'\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    id: 'a'\n    status: 'active'\n    failures: 1\n    history:\n      0:\n        type: 'created'\n        at: 100\n      1:\n        type: 'activated'\n        at: 100\n      2:\n        type: 'failure-recorded'\n        at: 100\n    scheduledAt: ~\n  actual:\n    id: 'a'\n    status: 'active'\n    failures: 1\n    history:\n      0:\n        type: 'created'\n        at: -1\n      1:\n        type: 'activated'\n        at: 100\n      2:\n        type: 'failure-recorded'\n        at: 100\n      3:\n        type: 'forged'\n        at: 0\n      4:\n        type: 'forged'\n        at: 0\n      5:\n        type: 'forged'\n        at: 0\n      6:\n        type: 'forged'\n        at: 0\n    scheduledAt: ~\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs:69:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 4\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33.666583\n",
+    "stderr": ""
+  },
+  {
+    "name": "failure-due-boundary",
+    "result": {
+      "stage": 2,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/broken-due-boundary",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.470Z",
+      "endedAt": "2026-12-04T16:06:06.527Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 10,
+      "observedTests": 10,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.684208\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.516625\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.26325\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.1795\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.089083\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nnot ok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.577042\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: \"Cannot read properties of undefined (reading 'status')\"\n  code: 'ERR_TEST_FAILURE'\n  name: 'TypeError'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs:23:23)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.153459\n  type: 'test'\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.158208\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nnot ok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.496583\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs:53:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n    + []\n    - [\n    -   'a'\n    - ]\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    0: 'a'\n  actual:\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs:58:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.130958\n  type: 'test'\n  ...\n1..10\n# tests 10\n# suites 0\n# pass 8\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.896917\n",
+    "stderr": ""
+  },
+  {
+    "name": "failure-batch-precedence",
+    "result": {
+      "stage": 3,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/broken-batch-precedence",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-3.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.549Z",
+      "endedAt": "2026-12-04T16:06:06.609Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 13,
+      "observedTests": 13,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.709209\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.600792\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.302791\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.209917\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.102583\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.419042\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.154125\n  type: 'test'\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.184333\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.12925\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.1595\n  type: 'test'\n  ...\n# Subtest: batch affects active only, deduplicates, preserves counts/schedules and detaches\nok 11 - batch affects active only, deduplicates, preserves counts/schedules and detaches\n  ---\n  duration_ms: 1.351042\n  type: 'test'\n  ...\n# Subtest: batch rejects whole invalid input before mutation, including validation precedence\nnot ok 12 - batch rejects whole invalid input before mutation, including validation precedence\n  ---\n  duration_ms: 0.412166\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-3.test.mjs:28:1'\n  failureType: 'testCodeFailure'\n  error: 'expected INVALID_ID'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  stack: |-\n    code (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/support.mjs:20:10)\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-3.test.mjs:32:39)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n# Subtest: CLI and job batch entries preserve signatures and empty behavior\nok 13 - CLI and job batch entries preserve signatures and empty behavior\n  ---\n  duration_ms: 0.20675\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 12\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.108333\n",
+    "stderr": ""
+  },
+  {
+    "name": "failure-policy",
+    "result": {
+      "stage": 4,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/broken-policy",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-3.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-4.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.631Z",
+      "endedAt": "2026-12-04T16:06:06.694Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 16,
+      "observedTests": 16,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.709\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.483833\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nnot ok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.43225\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs:36:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception: expected INVALID_TRANSITION'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  stack: |-\n    code (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/support.mjs:20:10)\n    unchanged (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/support.mjs:24:3)\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs:43:35)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.204958\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.096833\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.581\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nnot ok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.15425\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs:29:1'\n  failureType: 'testCodeFailure'\n  error: 'INVALID_TRANSITION'\n  code: 'INVALID_TRANSITION'\n  stack: |-\n    fail (file:///private/tmp/oop-dev-self-check-20261204-b/broken-policy/src/subscription-application.mjs:2:46)\n    #require (file:///private/tmp/oop-dev-self-check-20261204-b/broken-policy/src/subscription-application.mjs:9:51)\n    Subscription.recover (file:///private/tmp/oop-dev-self-check-20261204-b/broken-policy/src/subscription-application.mjs:17:30)\n    SubscriptionApplication.recover (file:///private/tmp/oop-dev-self-check-20261204-b/broken-policy/src/subscription-application.mjs:59:52)\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs:35:7)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.170791\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.165458\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.119709\n  type: 'test'\n  ...\n# Subtest: batch affects active only, deduplicates, preserves counts/schedules and detaches\nnot ok 11 - batch affects active only, deduplicates, preserves counts/schedules and detaches\n  ---\n  duration_ms: 1.660166\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-3.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n    + []\n    - [\n    -   1\n    - ]\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    0: 1\n  actual:\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-3.test.mjs:23:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: batch rejects whole invalid input before mutation, including validation precedence\nok 12 - batch rejects whole invalid input before mutation, including validation precedence\n  ---\n  duration_ms: 0.313708\n  type: 'test'\n  ...\n# Subtest: CLI and job batch entries preserve signatures and empty behavior\nok 13 - CLI and job batch entries preserve signatures and empty behavior\n  ---\n  duration_ms: 0.138625\n  type: 'test'\n  ...\n# Subtest: two supplied policies, stores and clocks remain isolated when interleaved\nnot ok 14 - two supplied policies, stores and clocks remain isolated when interleaved\n  ---\n  duration_ms: 1.144625\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-4.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + 'active'\n    - 'suspended'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'suspended'\n  actual: 'active'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-4.test.mjs:12:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: CLI and job can substitute application solely by supplied object\nok 15 - CLI and job can substitute application solely by supplied object\n  ---\n  duration_ms: 0.422042\n  type: 'test'\n  ...\n# Subtest: all adapter entry paths preserve supplied errors\nok 16 - all adapter entry paths preserve supplied errors\n  ---\n  duration_ms: 0.199125\n  type: 'test'\n  ...\n1..16\n# tests 16\n# suites 0\n# pass 12\n# fail 4\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 40.45225\n",
+    "stderr": ""
+  },
+  {
+    "name": "failure-job-bypass",
+    "result": {
+      "stage": 2,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/broken-job-bypass",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.717Z",
+      "endedAt": "2026-12-04T16:06:06.773Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 10,
+      "observedTests": 10,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.634209\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.455458\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.256458\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.172542\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.085541\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.306792\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.1345\n  type: 'test'\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.161958\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nnot ok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.530417\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs:53:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n    + []\n    - [\n    -   'a'\n    - ]\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    0: 'a'\n  actual:\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-2.test.mjs:58:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.124917\n  type: 'test'\n  ...\n1..10\n# tests 10\n# suites 0\n# pass 9\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.630208\n",
+    "stderr": ""
+  },
+  {
+    "name": "failure-wrong-source",
+    "result": {
+      "stage": 1,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/wrong-source",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.794Z",
+      "endedAt": "2026-12-04T16:06:06.845Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 5,
+      "observedTests": 1,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/private/tmp/oop-dev-self-check-20261204-b/wrong-source/src/subscription-application.mjs' imported from /Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/support.mjs\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:865:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:989:11)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)\n#     at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)\n#     at TracingChannel.tracePromise (node:diagnostics_channel:350:14)\n#     at ModuleLoader.import (node:internal/modules/esm/loader:679:21)\n#     at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///private/tmp/oop-dev-self-check-20261204-b/wrong-source/src/subscription-application.mjs'\n# }\n# Node.js v22.23.4\n# Subtest: /Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs\nnot ok 1 - /Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs\n  ---\n  duration_ms: 25.188208\n  type: 'test'\n  location: '/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/checks/stage-1.test.mjs:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 28.930334\n",
+    "stderr": ""
+  },
+  {
+    "name": "failure-zero-tests",
+    "result": {
+      "stage": 1,
+      "source": "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/private/tmp/oop-dev-self-check-20261204-b/zero-kit/checks/stage-1.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:06.868Z",
+      "endedAt": "2026-12-04T16:06:06.915Z",
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedTests": 5,
+      "observedTests": 1,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: /private/tmp/oop-dev-self-check-20261204-b/zero-kit/checks/stage-1.test.mjs\nok 1 - /private/tmp/oop-dev-self-check-20261204-b/zero-kit/checks/stage-1.test.mjs\n  ---\n  duration_ms: 20.224458\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 23.392416\n",
+    "stderr": ""
+  },
+  {
+    "name": "retained-pass/runtime",
+    "result": {
+      "stage": 4,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/source",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/checks/stage-1.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/checks/stage-2.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/checks/stage-3.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/checks/stage-4.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:07.044Z",
+      "endedAt": "2026-12-04T16:06:07.105Z",
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedTests": 16,
+      "observedTests": 16,
+      "runtimePass": true
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.682958\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.88525\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.284708\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.2865\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.146416\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.455834\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.153167\n  type: 'test'\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.18\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.12675\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.167375\n  type: 'test'\n  ...\n# Subtest: batch affects active only, deduplicates, preserves counts/schedules and detaches\nok 11 - batch affects active only, deduplicates, preserves counts/schedules and detaches\n  ---\n  duration_ms: 1.197\n  type: 'test'\n  ...\n# Subtest: batch rejects whole invalid input before mutation, including validation precedence\nok 12 - batch rejects whole invalid input before mutation, including validation precedence\n  ---\n  duration_ms: 0.313667\n  type: 'test'\n  ...\n# Subtest: CLI and job batch entries preserve signatures and empty behavior\nok 13 - CLI and job batch entries preserve signatures and empty behavior\n  ---\n  duration_ms: 0.138\n  type: 'test'\n  ...\n# Subtest: two supplied policies, stores and clocks remain isolated when interleaved\nok 14 - two supplied policies, stores and clocks remain isolated when interleaved\n  ---\n  duration_ms: 1.277875\n  type: 'test'\n  ...\n# Subtest: CLI and job can substitute application solely by supplied object\nok 15 - CLI and job can substitute application solely by supplied object\n  ---\n  duration_ms: 0.220667\n  type: 'test'\n  ...\n# Subtest: all adapter entry paths preserve supplied errors\nok 16 - all adapter entry paths preserve supplied errors\n  ---\n  duration_ms: 0.114\n  type: 'test'\n  ...\n1..16\n# tests 16\n# suites 0\n# pass 16\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.760834\n",
+    "stderr": ""
+  },
+  {
+    "name": "retained-pass-replay",
+    "result": {
+      "stage": 4,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/source",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/checks/stage-1.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/checks/stage-2.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/checks/stage-3.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/checks/stage-4.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:07.132Z",
+      "endedAt": "2026-12-04T16:06:07.194Z",
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedTests": 16,
+      "observedTests": 16,
+      "runtimePass": true
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.668459\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.846291\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.282917\n  type: 'test'\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.193291\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.09475\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.549292\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.1525\n  type: 'test'\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.179292\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.119\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.157625\n  type: 'test'\n  ...\n# Subtest: batch affects active only, deduplicates, preserves counts/schedules and detaches\nok 11 - batch affects active only, deduplicates, preserves counts/schedules and detaches\n  ---\n  duration_ms: 1.242083\n  type: 'test'\n  ...\n# Subtest: batch rejects whole invalid input before mutation, including validation precedence\nok 12 - batch rejects whole invalid input before mutation, including validation precedence\n  ---\n  duration_ms: 0.316209\n  type: 'test'\n  ...\n# Subtest: CLI and job batch entries preserve signatures and empty behavior\nok 13 - CLI and job batch entries preserve signatures and empty behavior\n  ---\n  duration_ms: 0.135042\n  type: 'test'\n  ...\n# Subtest: two supplied policies, stores and clocks remain isolated when interleaved\nok 14 - two supplied policies, stores and clocks remain isolated when interleaved\n  ---\n  duration_ms: 1.224458\n  type: 'test'\n  ...\n# Subtest: CLI and job can substitute application solely by supplied object\nok 15 - CLI and job can substitute application solely by supplied object\n  ---\n  duration_ms: 0.220125\n  type: 'test'\n  ...\n# Subtest: all adapter entry paths preserve supplied errors\nok 16 - all adapter entry paths preserve supplied errors\n  ---\n  duration_ms: 0.113791\n  type: 'test'\n  ...\n1..16\n# tests 16\n# suites 0\n# pass 16\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.826\n",
+    "stderr": ""
+  },
+  {
+    "name": "retained-failure/runtime",
+    "result": {
+      "stage": 4,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/source",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-1.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-2.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-3.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-4.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:07.243Z",
+      "endedAt": "2026-12-04T16:06:07.304Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 16,
+      "observedTests": 16,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.670167\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.937916\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nnot ok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.475292\n  type: 'test'\n  location: '/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-1.test.mjs:36:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception: expected INVALID_TRANSITION'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  stack: |-\n    code (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/support.mjs:20:10)\n    unchanged (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/support.mjs:24:3)\n    TestContext.<anonymous> (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-1.test.mjs:43:35)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.215375\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.104417\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.559958\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nnot ok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.154042\n  type: 'test'\n  location: '/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-2.test.mjs:29:1'\n  failureType: 'testCodeFailure'\n  error: 'INVALID_TRANSITION'\n  code: 'INVALID_TRANSITION'\n  stack: |-\n    fail (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/source/src/subscription-application.mjs:2:46)\n    #require (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/source/src/subscription-application.mjs:9:51)\n    Subscription.recover (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/source/src/subscription-application.mjs:17:30)\n    SubscriptionApplication.recover (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/source/src/subscription-application.mjs:59:52)\n    TestContext.<anonymous> (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-2.test.mjs:35:7)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.166083\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.164958\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.119458\n  type: 'test'\n  ...\n# Subtest: batch affects active only, deduplicates, preserves counts/schedules and detaches\nnot ok 11 - batch affects active only, deduplicates, preserves counts/schedules and detaches\n  ---\n  duration_ms: 1.7295\n  type: 'test'\n  location: '/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-3.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n    + []\n    - [\n    -   1\n    - ]\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    0: 1\n  actual:\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-3.test.mjs:23:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: batch rejects whole invalid input before mutation, including validation precedence\nok 12 - batch rejects whole invalid input before mutation, including validation precedence\n  ---\n  duration_ms: 0.326916\n  type: 'test'\n  ...\n# Subtest: CLI and job batch entries preserve signatures and empty behavior\nok 13 - CLI and job batch entries preserve signatures and empty behavior\n  ---\n  duration_ms: 0.144916\n  type: 'test'\n  ...\n# Subtest: two supplied policies, stores and clocks remain isolated when interleaved\nnot ok 14 - two supplied policies, stores and clocks remain isolated when interleaved\n  ---\n  duration_ms: 1.247083\n  type: 'test'\n  location: '/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-4.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + 'active'\n    - 'suspended'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'suspended'\n  actual: 'active'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-4.test.mjs:12:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: CLI and job can substitute application solely by supplied object\nok 15 - CLI and job can substitute application solely by supplied object\n  ---\n  duration_ms: 0.423667\n  type: 'test'\n  ...\n# Subtest: all adapter entry paths preserve supplied errors\nok 16 - all adapter entry paths preserve supplied errors\n  ---\n  duration_ms: 0.191959\n  type: 'test'\n  ...\n1..16\n# tests 16\n# suites 0\n# pass 12\n# fail 4\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.4095\n",
+    "stderr": ""
+  },
+  {
+    "name": "retained-failure-replay",
+    "result": {
+      "stage": 4,
+      "source": "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/source",
+      "node": "v22.23.4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-1.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-2.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-3.test.mjs",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-4.test.mjs"
+      ],
+      "startedAt": "2026-12-04T16:06:07.330Z",
+      "endedAt": "2026-12-04T16:06:07.392Z",
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedTests": 16,
+      "observedTests": 16,
+      "runtimePass": false
+    },
+    "stdout": "TAP version 13\n# Subtest: creation, return snapshots, exact events and independent identities\nok 1 - creation, return snapshots, exact events and independent identities\n  ---\n  duration_ms: 0.685625\n  type: 'test'\n  ...\n# Subtest: default threshold, recovery reset and terminal cancellation\nok 2 - default threshold, recovery reset and terminal cancellation\n  ---\n  duration_ms: 0.764333\n  type: 'test'\n  ...\n# Subtest: all forbidden single transitions preserve state\nnot ok 3 - all forbidden single transitions preserve state\n  ---\n  duration_ms: 0.43375\n  type: 'test'\n  location: '/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-1.test.mjs:36:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected exception: expected INVALID_TRANSITION'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  stack: |-\n    code (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/support.mjs:20:10)\n    unchanged (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/support.mjs:24:3)\n    TestContext.<anonymous> (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-1.test.mjs:43:35)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: ID errors and duplicate rejection are explicit and nonmutating\nok 4 - ID errors and duplicate rejection are explicit and nonmutating\n  ---\n  duration_ms: 0.202459\n  type: 'test'\n  ...\n# Subtest: every returned snapshot and nested event is detached\nok 5 - every returned snapshot and nested event is detached\n  ---\n  duration_ms: 0.10425\n  type: 'test'\n  ...\n# Subtest: scheduling validation order, replacement and exact due boundary\nok 6 - scheduling validation order, replacement and exact due boundary\n  ---\n  duration_ms: 1.430042\n  type: 'test'\n  ...\n# Subtest: due scans preserve insertion order, survive suspension and execute overdue once\nnot ok 7 - due scans preserve insertion order, survive suspension and execute overdue once\n  ---\n  duration_ms: 0.1565\n  type: 'test'\n  location: '/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-2.test.mjs:29:1'\n  failureType: 'testCodeFailure'\n  error: 'INVALID_TRANSITION'\n  code: 'INVALID_TRANSITION'\n  stack: |-\n    fail (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/source/src/subscription-application.mjs:2:46)\n    #require (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/source/src/subscription-application.mjs:9:51)\n    Subscription.recover (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/source/src/subscription-application.mjs:17:30)\n    SubscriptionApplication.recover (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/source/src/subscription-application.mjs:59:52)\n    TestContext.<anonymous> (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-2.test.mjs:35:7)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n  ...\n# Subtest: immediate cancellation clears schedule and prevents execution\nok 8 - immediate cancellation clears schedule and prevents execution\n  ---\n  duration_ms: 0.169833\n  type: 'test'\n  ...\n# Subtest: CLI and job exercise real application intents\nok 9 - CLI and job exercise real application intents\n  ---\n  duration_ms: 0.165083\n  type: 'test'\n  ...\n# Subtest: CLI rejects invalid command arity and time text without application calls\nok 10 - CLI rejects invalid command arity and time text without application calls\n  ---\n  duration_ms: 0.119291\n  type: 'test'\n  ...\n# Subtest: batch affects active only, deduplicates, preserves counts/schedules and detaches\nnot ok 11 - batch affects active only, deduplicates, preserves counts/schedules and detaches\n  ---\n  duration_ms: 1.81375\n  type: 'test'\n  location: '/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-3.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n    + []\n    - [\n    -   1\n    - ]\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    0: 1\n  actual:\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-3.test.mjs:23:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: batch rejects whole invalid input before mutation, including validation precedence\nok 12 - batch rejects whole invalid input before mutation, including validation precedence\n  ---\n  duration_ms: 0.294208\n  type: 'test'\n  ...\n# Subtest: CLI and job batch entries preserve signatures and empty behavior\nok 13 - CLI and job batch entries preserve signatures and empty behavior\n  ---\n  duration_ms: 0.135708\n  type: 'test'\n  ...\n# Subtest: two supplied policies, stores and clocks remain isolated when interleaved\nnot ok 14 - two supplied policies, stores and clocks remain isolated when interleaved\n  ---\n  duration_ms: 1.163042\n  type: 'test'\n  location: '/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-4.test.mjs:7:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    + actual - expected\n    \n    + 'active'\n    - 'suspended'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'suspended'\n  actual: 'active'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/checks/stage-4.test.mjs:12:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: CLI and job can substitute application solely by supplied object\nok 15 - CLI and job can substitute application solely by supplied object\n  ---\n  duration_ms: 0.422666\n  type: 'test'\n  ...\n# Subtest: all adapter entry paths preserve supplied errors\nok 16 - all adapter entry paths preserve supplied errors\n  ---\n  duration_ms: 0.20325\n  type: 'test'\n  ...\n1..16\n# tests 16\n# suites 0\n# pass 12\n# fail 4\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.300833\n",
+    "stderr": ""
+  }
+]
