@@ -1,0 +1,17 @@
+{
+  "trial": "opaque-trajectory-id",
+  "arm": "custodian-kept-label",
+  "model": { "requested": "REPLACE before trial", "served": "unknown if runner does not report" },
+  "settings": {
+    "reasoningEffort": "REPLACE", "temperature": "unsupported or actual", "topP": "unsupported or actual",
+    "seed": "unsupported or actual", "permissions": "REPLACE", "caps": "REPLACE",
+    "compaction": "record actual events or unknown", "nativeGlobalGuidance": "inventory paths and hashes separately"
+  },
+  "controller": { "version": "unverified", "runnerVersion": "unverified", "exportPath": "unverified" },
+  "runtime": { "agentNode": "record actual executable/version", "os": "record actual" },
+  "session": { "task": "REPLACE", "nativeId": "unverified", "owner": "unverified", "attempt": "REPLACE", "deliveryId": "REPLACE" },
+  "agentOutcome": { "exitStatus": "unexposed or actual", "status": "completed/failed/timeout", "startedAt": "REPLACE", "endedAt": "REPLACE", "commit": "actual or unavailable", "tree": "actual or unavailable" },
+  "usage": { "inputTokens": "unknown or measured", "outputTokens": "unknown or measured", "cost": "unknown or measured" },
+  "interventions": [],
+  "loadedFiles": [ { "path": "instruction-package/SKILL.md", "sha256": "actual", "order": 1 } ]
+}

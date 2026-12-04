@@ -1,0 +1,7 @@
+# Common application-object charter
+
+Use small application objects with constructor-injected collaborators and method-owned workflows. Domain objects own their mutable state, lifecycle rules, and invariants; callers request intent through methods. Protect live state from accidental mutation through inputs or returned snapshots. Construction establishes valid objects. Use direct constructors for ordinary creation; named factories need distinct parsing/rehydration/creation meaning.
+
+Keep responsibilities cohesive. Pure calculations, conversions, detached DTOs, and thin framework/entry callbacks may remain functions or records. These exceptions do not cover domain workflows, lifecycle mutation, hidden collaborators, or helpers that operate on an object's leaked state. Avoid classes/interfaces/factories that add no ownership or real substitution boundary. Supplied stores, clocks, and policies must be used through construction, without globals, service locators, network access, or hidden infrastructure creation.
+
+Implement in dependency-free JavaScript ESM on Node 22 using built-in tests. Add your own tests. Public paths and signatures specify observable interfaces, not internal files, class counts, private names, or a required object decomposition. Runtime correctness and architecture adherence will be graded separately against this charter. Preserve earlier behavior on subsequent requests. Complete only the current request and report changed paths and verification commands/results.

@@ -1,0 +1,52 @@
+{
+  "freezeSha256": "81ecd13d757d4d1b04f5c8db9b8c604bc31f0244f2f16a9c111db0b9381f5c10",
+  "baseline": {
+    "startingRevision": "0729a6703ae0a6b1ad787bad1c3d7dc36bd7ab6e",
+    "source": "git show <startingRevision>:<path>; not integration or candidate worktree",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "bytes": 14805,
+        "sha256": "d4f205cf8e288fcda79c8fa8e3418fefa68041b93b613397b735f9f4a843fb1f"
+      },
+      {
+        "path": "oop-planning-examples.md",
+        "bytes": 18600,
+        "sha256": "83c6615ab91a3debf8d2b62548191c0469f78a7703041aa8f8082dface8d1472"
+      }
+    ],
+    "loading": "Read SKILL.md and all relative references in place. No truncation, frontmatter changes, or attachment metadata. Only referenced local file is oop-planning-examples.md."
+  },
+  "packets": [
+    {
+      "stage": 1,
+      "bytes": 4458,
+      "sha256": "380bbe00fdb77db88996ad9150681d4d626db06386830a65b885514677133a8e"
+    },
+    {
+      "stage": 2,
+      "bytes": 4378,
+      "sha256": "b761766f8c42aecadbbc21f186308f356126dade89a0e0927cbbff4a9c218d51"
+    },
+    {
+      "stage": 3,
+      "bytes": 3287,
+      "sha256": "c54d4fe0cde708c44e93fd3e8918ba41de5a3e10f09bf4f0e395fb8294130b19"
+    },
+    {
+      "stage": 4,
+      "bytes": 3022,
+      "sha256": "e42cfc6b9ab3aca41f250e0602baa9515ba84e557effa86a2634b34429350ce6"
+    }
+  ],
+  "temporaryControlArchiveManifests": [
+    {
+      "name": "retained-pass",
+      "sha256": "3f4aaa26c33a059ab2cfc40fe711f3c39e404ef15658dc3b009c279c51c1b377"
+    },
+    {
+      "name": "retained-failure",
+      "sha256": "0a847f454ca394f69d37e7c251b775029f30c479b54a9c27370a7e9b59ed5716"
+    }
+  ]
+}

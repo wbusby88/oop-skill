@@ -1,0 +1,364 @@
+{
+  "calibrationOnly": true,
+  "node": "v22.23.4",
+  "records": [
+    {
+      "name": "pass-1",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "1",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+        "/private/tmp/oop-dev-self-check-20261204-b/pass-1"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "pass-2",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "2",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+        "/private/tmp/oop-dev-self-check-20261204-b/pass-2"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "pass-3",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "3",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+        "/private/tmp/oop-dev-self-check-20261204-b/pass-3"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "pass-4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "4",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+        "/private/tmp/oop-dev-self-check-20261204-b/pass-4"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "terminal",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "1",
+        "/private/tmp/oop-dev-self-check-20261204-b/broken-terminal",
+        "/private/tmp/oop-dev-self-check-20261204-b/failure-terminal"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "alias",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "1",
+        "/private/tmp/oop-dev-self-check-20261204-b/broken-alias",
+        "/private/tmp/oop-dev-self-check-20261204-b/failure-alias"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "due-boundary",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "2",
+        "/private/tmp/oop-dev-self-check-20261204-b/broken-due-boundary",
+        "/private/tmp/oop-dev-self-check-20261204-b/failure-due-boundary"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "batch-precedence",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "3",
+        "/private/tmp/oop-dev-self-check-20261204-b/broken-batch-precedence",
+        "/private/tmp/oop-dev-self-check-20261204-b/failure-batch-precedence"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "policy",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "4",
+        "/private/tmp/oop-dev-self-check-20261204-b/broken-policy",
+        "/private/tmp/oop-dev-self-check-20261204-b/failure-policy"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "job-bypass",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "2",
+        "/private/tmp/oop-dev-self-check-20261204-b/broken-job-bypass",
+        "/private/tmp/oop-dev-self-check-20261204-b/failure-job-bypass"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "wrong-source",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/check.mjs",
+        "1",
+        "/private/tmp/oop-dev-self-check-20261204-b/wrong-source",
+        "/private/tmp/oop-dev-self-check-20261204-b/failure-wrong-source"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "zero-tests",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/private/tmp/oop-dev-self-check-20261204-b/zero-kit/scripts/check.mjs",
+        "1",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+        "/private/tmp/oop-dev-self-check-20261204-b/failure-zero-tests"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "packet-1",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/packet.mjs",
+        "1"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "packet-2",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/packet.mjs",
+        "2"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "packet-3",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/packet.mjs",
+        "3"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "packet-4",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/packet.mjs",
+        "4"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "retained-pass",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/retain.mjs",
+        "4",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/calibration/pass",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/baseline",
+        "/private/tmp/oop-dev-self-check-20261204-b/packet-4.stdout.txt",
+        "/private/tmp/oop-dev-self-check-20261204-b/calibration-metadata.json",
+        "/private/tmp/oop-dev-self-check-20261204-b/calibration-records",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "retained-pass-replay",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/kit/scripts/check.mjs",
+        "4",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass/source",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-pass-replay"
+      ],
+      "exitStatus": 0,
+      "signal": null,
+      "error": null,
+      "expectedExit": 0
+    },
+    {
+      "name": "retained-failure",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/scripts/retain.mjs",
+        "4",
+        "/private/tmp/oop-dev-self-check-20261204-b/broken-policy",
+        "/Users/will.busby/WebstormProjects/oop-skill/.ordewell/worktrees/50149751/8-prepare-a-fixed-four-stage-development-e/eval/baseline",
+        "/private/tmp/oop-dev-self-check-20261204-b/packet-4.stdout.txt",
+        "/private/tmp/oop-dev-self-check-20261204-b/calibration-metadata.json",
+        "/private/tmp/oop-dev-self-check-20261204-b/calibration-records",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    },
+    {
+      "name": "retained-failure-replay",
+      "executable": "/Users/will.busby/.nvm/versions/node/v22.23.4/bin/node",
+      "args": [
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/kit/scripts/check.mjs",
+        "4",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure/source",
+        "/private/tmp/oop-dev-self-check-20261204-b/retained-failure-replay"
+      ],
+      "exitStatus": 1,
+      "signal": null,
+      "error": null,
+      "expectedExit": 1
+    }
+  ],
+  "mutants": [
+    {
+      "name": "terminal",
+      "stage": 1,
+      "file": "src/subscription-application.mjs",
+      "from": "if (this.#status === 'cancelled') fail('INVALID_TRANSITION');",
+      "to": ""
+    },
+    {
+      "name": "alias",
+      "stage": 1,
+      "file": "src/subscription-application.mjs",
+      "from": "this.#history.map((event) => ({ ...event }))",
+      "to": "this.#history"
+    },
+    {
+      "name": "due-boundary",
+      "stage": 2,
+      "file": "src/subscription-application.mjs",
+      "from": "this.#scheduledAt > now",
+      "to": "this.#scheduledAt >= now"
+    },
+    {
+      "name": "batch-precedence",
+      "stage": 3,
+      "file": "src/subscription-application.mjs",
+      "from": "ids.forEach(validId);",
+      "to": ""
+    },
+    {
+      "name": "policy",
+      "stage": 4,
+      "file": "src/subscription-application.mjs",
+      "from": "this.#policy = retryPolicy;",
+      "to": "this.#policy = { shouldSuspend: (count) => count >= 3 };"
+    },
+    {
+      "name": "job-bypass",
+      "stage": 2,
+      "file": "src/jobs/cancellations.mjs",
+      "from": "return application.runDueCancellations();",
+      "to": "return [];"
+    }
+  ],
+  "checks": [
+    {
+      "path": "stage-1.test.mjs",
+      "bytes": 3554,
+      "mode": 420,
+      "sha256": "23403c4ec91db057f6b62fae8615e1e1f89275c4f6934eb8a47bc53bfdfcd72b"
+    },
+    {
+      "path": "stage-2.test.mjs",
+      "bytes": 3643,
+      "mode": 420,
+      "sha256": "ccf61c8b4ba1550a355e7611804ad037a19e63d7df13fe59081b279ee7c35168"
+    },
+    {
+      "path": "stage-3.test.mjs",
+      "bytes": 2340,
+      "mode": 420,
+      "sha256": "e965cbbe479d1ce945012f6f58c655fe2905641d4cd3f921975fc5f925785739"
+    },
+    {
+      "path": "stage-4.test.mjs",
+      "bytes": 3021,
+      "mode": 420,
+      "sha256": "bf2490f3c3dbec31731ca8a1c2826cf888cf3ca0fecb4bd112adb308388680eb"
+    },
+    {
+      "path": "support.mjs",
+      "bytes": 1467,
+      "mode": 420,
+      "sha256": "4bf669afdde96c35a83b43c3378bf5668cf8dace1cd811979d1bfdf873de2286"
+    }
+  ],
+  "packet4Sha256": "e42cfc6b9ab3aca41f250e0602baa9515ba84e557effa86a2634b34429350ce6",
+  "result": "all expected pass and failure statuses observed; no agent trials"
+}

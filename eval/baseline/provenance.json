@@ -1,0 +1,17 @@
+{
+  "startingRevision": "0729a6703ae0a6b1ad787bad1c3d7dc36bd7ab6e",
+  "source": "git show <startingRevision>:<path>; not integration or candidate worktree",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 14805,
+      "sha256": "d4f205cf8e288fcda79c8fa8e3418fefa68041b93b613397b735f9f4a843fb1f"
+    },
+    {
+      "path": "oop-planning-examples.md",
+      "bytes": 18600,
+      "sha256": "83c6615ab91a3debf8d2b62548191c0469f78a7703041aa8f8082dface8d1472"
+    }
+  ],
+  "loading": "Read SKILL.md and all relative references in place. No truncation, frontmatter changes, or attachment metadata. Only referenced local file is oop-planning-examples.md."
+}
