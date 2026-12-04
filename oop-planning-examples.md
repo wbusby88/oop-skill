@@ -1,433 +1,169 @@
-# OOP Planning Examples
+# Object Ownership: Worked Examples
 
-## Purpose
+Use these examples with [the skill](SKILL.md). They apply the repository's selected object policy across application code, including stateless workflows. Plain DTOs, generic pure kernels and thin framework entries remain useful.
 
-This file holds the detailed recurring-domain examples, anti-pattern catalog, and verification scenarios referenced by `SKILL.md`.
+## Navigation
 
-## Navigation Index
-
-- [Billing and subscriptions](#billing-subscriptions)
-- [Fulfillment and logistics](#fulfillment-logistics)
-- [Identity and access management](#identity-access-management)
-- [Language-specific defaults](#language-specific-defaults)
-- [Anti-pattern catalog](#anti-pattern-catalog)
-- [When not to use OOP](#when-not-to-use-oop)
-- [Verification scenarios](#verification-scenarios)
+- [Complete JavaScript workflow](#billing-subscriptions)
+- [Certificate layout ownership](#certificate-layout)
+- [Other domains](#fulfillment-logistics)
+- [Language notes](#language-specific-defaults)
+- [Bad/good contrasts](#anti-pattern-catalog)
+- [Narrow exceptions](#when-not-to-use-oop)
+- [Verification limits](#verification-scenarios)
 
 <a id="billing-subscriptions"></a>
-## Billing and Subscriptions
+## Complete JavaScript Workflow
 
-### Good Fit: Subscription Lifecycle With Policy Ownership
+The [runnable cancellation example](examples/cancellation/README.md) spans composition, entry, application, domain, policy and adapters. Read the linked source as one example:
 
-Problem:
-- A subscription can move through trial, active, grace, suspended, canceled, and expired states.
-- Discount eligibility depends on contract terms, payment failures, recovery windows, and regulatory rules.
-- Cancellation rules differ for monthly and annual plans and may preserve access through the billing period.
+| Path | Responsibility |
+| --- | --- |
+| [main.mjs](examples/cancellation/main.mjs) | Compose concrete collaborators next to entry |
+| [entry.mjs](examples/cancellation/entry.mjs) | Thin framework-shaped function delegates |
+| [cancel-subscription.mjs](examples/cancellation/cancel-subscription.mjs) | `CancelSubscription.execute` owns load → cancel → save → notify |
+| [domain.mjs](examples/cancellation/domain.mjs) | `Subscription.cancel` guards active → cancelled; `CancellationReason` owns validated detached text/tags |
+| [policy.mjs](examples/cancellation/policy.mjs) | Stateless channel eligibility rule, injected into domain construction |
+| [adapters.mjs](examples/cancellation/adapters.mjs) | In-memory persistence and recording notification with detached DTOs |
 
-Good design shape:
-- `Subscription` owns state transitions such as activate, suspend, recover, cancel, and expire.
-- `new Subscription(...)` or a named factory creates a valid subscription with required plan, term, and start-state data.
-- `BillingPolicy` or `RenewalPolicy` captures pricing and retry rules that vary by product or market.
-- `InvoiceAttempt` or `PaymentRecoveryPolicy` handles retry windows without leaking those rules into controllers.
+`CancelSubscription` stores only stable collaborator references. Each call keeps its ID, reason and loaded subscription local, so independent IDs do not overwrite a shared operation slot. It captures input before its first `await`. Each save, notification and return receives a separate snapshot. The domain validates its own input even when called outside this workflow.
 
-Why OOP helps:
-- The lifecycle has protected transitions and invalid state combinations.
-- Policies change independently from storage and transport layers.
-- Callers should request business outcomes rather than mutate status fields.
+The constructor's explicit `{ repository, notifier, policy }` bag names a fixed set of roles. It is not a locator. Imports of domain/value classes are valid owned construction; infrastructure is supplied by the root. No DI container or interface-per-class is needed. Adapters deliberately retain their identity and receivers.
 
-Bad contrast:
-- `SubscriptionRecord` is a passive data class with public fields.
-- `SubscriptionManager`, `BillingManager`, and `RetryCoordinator` decide every valid transition externally.
-- The real rules live in if/else trees spread across service classes and background jobs.
+The example rejects sequential repeat cancellation. Save precedes notification, but a rejection may follow persistence, and overlapping calls for the same ID can send two notifications. These are documented, tested limits, not reliable delivery or transaction guarantees. See the [contract](examples/cancellation/README.md#failure-and-duplicate-call-semantics).
 
-Why that is fake OOP:
-- The "object model" names nouns but does not own behavior.
-- Status integrity depends on external orchestration order.
-- Adding a new recovery rule means editing multiple managers instead of extending policy seams.
+<a id="certificate-layout"></a>
+## Certificate Layout Ownership
 
-JavaScript/TypeScript pressure example:
+The old "good" example assigned `this.#layout = layout`. A private field still held the caller's mutable object: after construction, changing `layout.maxWidth` changed drawing from size `10` to `2` in an independent reproduction. A TypeScript `readonly` reference would not fix that alias.
 
-Bad helper-first shape:
+The corrected [CertificateTextElement](examples/certificate-text-element.mjs) uses this construction boundary:
 
-```ts
-type SubscriptionRecord = {
-  status: "trial" | "active" | "grace" | "suspended" | "canceled";
-  renewalAttempts: number;
-};
-
-export function cancelSubscription(record: SubscriptionRecord, today: Date) {
-  if (record.status === "canceled") throw new Error("already canceled");
-  record.status = "canceled";
-}
-
-export function retryPayment(record: SubscriptionRecord) {
-  record.renewalAttempts += 1;
+```js
+constructor(text, layout, font) {
+  // Validate text, positive finite bounds and min <= max (see complete source).
+  const { minFontSize, maxFontSize, maxWidth } = layout;
+  this.#text = text.trim();
+  this.#layout = { minFontSize, maxFontSize, maxWidth };
+  this.#font = font;
 }
 ```
 
-Better object-owned shape:
+This is an excerpt of the tested JavaScript source, not a standalone constructor. Copying these three numbers fully detaches this flat schema; nested objects would need their own normalization/copying. The stable `font` is a constructor collaborator, intentionally shared. `draw(page)` accepts a borrowed per-draw resource. The caller keeps it open for the operation. Sizing belongs to the element's private method; exporting `resolveTextFontSize(elementFields...)` would strand its owned layout behavior outside the boundary.
 
-```ts
-class Subscription {
-  #status: "trial" | "active" | "grace" | "suspended" | "canceled";
-  #renewalAttempts = 0;
-
-  constructor(initialStatus: "trial" | "active") {
-    this.#status = initialStatus;
-  }
-
-  cancel(today: Date) {
-    if (this.#status === "canceled") throw new Error("already canceled");
-    this.#status = "canceled";
-  }
-
-  recordPaymentFailure() {
-    this.#renewalAttempts += 1;
-  }
-}
-```
-
-Why the second shape is better:
-- construction defines a valid starting state
-- mutation happens through explicit methods
-- callers no longer need to know which helper must run in which order
-
-### Boundary Check: Constructor First, Helper Second
-
-Problem:
-- A text element owns layout rules, font normalization, and rendering behavior.
-- The design introduces a class, but still keeps width and sizing behavior in top-level helpers.
-- Creation is routed through `fromOptional(...)` even though the main object has one ordinary valid creation path.
-
-Bad helper-and-factory drift:
-
-```ts
-type LayoutConfig = {
-  minFontSize: number;
-  maxFontSize: number;
-  maxWidth: number;
-};
-
-function resolveTextFontSize(text: string, font: Font, layout: LayoutConfig) {
-  const widthAtMax = font.widthOfTextAtSize(text.trim(), layout.maxFontSize);
-  return Math.min(layout.maxFontSize, (layout.maxWidth * layout.maxFontSize) / widthAtMax);
-}
-
-class CertificateTextElement {
-  static fromOptional(text: string | undefined, layout: LayoutConfig | undefined) {
-    if (!text || !layout) return null;
-    return new CertificateTextElement(text, layout);
-  }
-
-  constructor(
-    private readonly text: string,
-    private readonly layout: LayoutConfig,
-  ) {}
-
-  draw(page: Page, font: Font) {
-    const size = resolveTextFontSize(this.text, font, this.layout);
-    page.drawText(this.text, {size});
-  }
-}
-```
-
-Why this misses:
-- `fromOptional(...)` is just upstream null handling disguised as object creation.
-- The sizing rule still lives outside the object even though it only needs the object's own state.
-- The class exists, but important behavior is still organized procedurally.
-
-Better object-owned shape:
-
-```ts
-class CertificateTextElement {
-  readonly #text: string;
-  readonly #layout: LayoutConfig;
-
-  constructor(text: string, layout: LayoutConfig) {
-    const normalized = text.trim();
-    if (!normalized) throw new Error("text is required");
-    this.#text = normalized;
-    this.#layout = layout;
-  }
-
-  draw(page: Page, font: Font) {
-    page.drawText(this.#text, {
-      size: this.#resolveFontSize(font),
-    });
-  }
-
-  #resolveFontSize(font: Font) {
-    const widthAtMax = font.widthOfTextAtSize(this.#text, this.#layout.maxFontSize);
-    return Math.min(
-      this.#layout.maxFontSize,
-      (this.#layout.maxWidth * this.#layout.maxFontSize) / widthAtMax,
-    );
-  }
-}
-```
-
-What changed:
-- normal construction establishes a valid element immediately
-- optional-input handling stays at the call site or in a mapper, not in the domain object
-- behavior that depends on encapsulated state moved behind the object boundary
-
-Legitimate exception:
-- a factory such as `CertificateTextElement.rehydrate(snapshot)` can make sense if it reconstructs the object from persistence or an external schema and performs translation that ordinary construction should not own
-
-### When Not to Use OOP Here
-
-If the task is only "generate next invoice previews for 20,000 subscriptions," a pipeline of query -> transform -> summarize is usually clearer than introducing preview objects with trivial methods.
+The complete implementation validates values, clamps to min/max and handles zero measured width. It may overflow `maxWidth` at the minimum size; it does not promise wrapping or truncation. [Tests](examples/certificate-text-element.test.mjs) verify alias resistance, font identity and size bounds. Optional text handling stays at the call site. A parsing/rehydration factory needs actual translation semantics; `fromOptional` plus `new` and null checks adds no creation meaning.
 
 <a id="fulfillment-logistics"></a>
 ## Fulfillment and Logistics
 
-### Good Fit: Shipment Aggregate With Reservation Rules
+`Shipment.pack()` and `Shipment.ship()` protect reservation and transition invariants. A constructor-injected `ReservationPolicy` handles real allocation variation. A small `DispatchShipment.execute()` loads a shipment, invokes it and persists through injected adapter objects. It does not decide whether a packed shipment is valid by editing fields. Prefer policy composition over `ExpressShipment`/`ColdChainShipment` inheritance for code reuse.
 
-Problem:
-- Orders reserve stock from multiple locations.
-- A shipment can be packed, partially shipped, rerouted, held, or returned.
-- Dangerous goods, temperature constraints, and carrier cutoffs affect which transitions are valid.
-
-Good design shape:
-- `Shipment` owns packing and shipping transitions and rejects impossible combinations.
-- `new Shipment(...)` starts with a coherent reservation/fulfillment state rather than a partially filled mutable record.
-- `ReservationPolicy` decides whether inventory can be split, backordered, or rerouted.
-- `CarrierSelectionPolicy` evaluates constraints without turning carrier choices into inheritance trees.
-
-Why OOP helps:
-- Shipment state changes carry invariants that must remain coherent across operations.
-- Policies vary by region, warehouse, and item class.
-- The model benefits from encapsulating lifecycle rules instead of exposing mutable status maps.
-
-Bad contrast:
-- `Shipment`, `Warehouse`, and `Package` classes are mostly getters/setters.
-- `FulfillmentOrchestrator` performs all validation and mutates each object step by step.
-- `ExpressShipment extends Shipment` and `ColdChainShipment extends Shipment` exist mostly to share branching logic.
-
-Why that is fake OOP:
-- Inheritance is doing code reuse instead of semantic modeling.
-- The orchestrator knows the full process graph while the objects know almost nothing.
-- Every new shipping edge case increases central complexity rather than localizing policy.
-
-### When Not to Use OOP Here
-
-If the work is "optimize pick-path ordering for a warehouse wave," a data-processing or optimization pipeline may be better than an object graph. The result is usually a computed plan, not a long-lived behavioral aggregate.
+Pick-path optimization may remain a generic pure algorithm on plain input/output data. The application object still owns querying the wave, invoking the kernel and publishing the resulting plan. An algorithm's purity does not exempt the surrounding workflow from the chosen style.
 
 <a id="identity-access-management"></a>
 ## Identity and Access Management
 
-### Good Fit: Access Grant Evaluation With Policy Objects
-
-Problem:
-- Access depends on role assignments, temporary grants, tenant boundaries, resource sensitivity, and break-glass exceptions.
-- Revocation and approval flows must preserve auditability.
-- Different resource types may share policy concepts but not identical rules.
-
-Good design shape:
-- `AccessGrant` or `Assignment` owns lifecycle transitions such as approve, revoke, expire, and renew.
-- `new AccessGrant(...)` or an approval factory captures who requested access, what scope was granted, and when it starts in a valid state.
-- `AuthorizationPolicy` evaluates whether a requested action is permitted under current grants and constraints.
-- `BreakGlassPolicy` is composed in as an exceptional capability rather than implemented as a subclass hack.
-
-Why OOP helps:
-- Access rules combine lifecycle ownership with policy substitution.
-- Strong encapsulation protects audit-sensitive transitions.
-- Policy objects make variability explicit without scattering authorization logic.
-
-Bad contrast:
-- Every resource gets its own `XPermissionService`.
-- Interfaces exist for every service even though only one implementation exists and no boundary is being protected.
-- `AdminAccess extends AccessGrant` overrides checks in ways that weaken the base contract.
-
-Why that is fake OOP:
-- The design uses interfaces and subclasses as ceremony rather than true seams.
-- Substitution becomes unsafe because some grants bypass invariants.
-- The authorization model is harder to reason about than a focused policy layer plus explicit grant objects.
-
-### When Not to Use OOP Here
-
-If the task is "expand a permission matrix export" or "summarize access audit records," a query + transformation flow is usually preferable to building export-specific classes.
+`AccessGrant.revoke()` protects lifecycle transitions; an injected `AuthorizationPolicy` owns eligibility variation. An application object sequences loading, revocation and audit persistence. Thin middleware may translate the framework request and delegate. An access-matrix export also has an object-owned query/write workflow, even if its conversion kernel is a pure function. Do not invent `XPermissionService` interfaces for every class or weaken invariants with privileged subclasses.
 
 <a id="language-specific-defaults"></a>
 ## Language-Specific Defaults
 
-### JavaScript and TypeScript
-
-- When a concept has owned mutable state plus behavior, prefer a `class` with explicit construction over exported records plus helper functions.
-- Prefer `#private` fields when real runtime privacy matters; TypeScript `private` alone is not the same boundary.
-- Keep helper modules for pure calculations, parsing, formatting, mapping, and other stateless support work.
-- If the prompt explicitly asks for an OOP system, do not satisfy it with a plain object and a bag of exported functions unless the domain is obviously trivial.
-
-### Python
-
-- Use a regular class for behavior-rich entities or aggregates with lifecycle transitions.
-- Use `@dataclass` for record-like structures or value objects, especially when the object is mostly named data plus lightweight validation.
-- Favor frozen value objects when immutability clarifies the model and identity is unnecessary.
-
-### Java and C#
-
-- Prefer constructor-created objects with private state and explicit methods or validated properties.
-- Do not expose domain state as public mutable fields.
-- Let methods and accessors enforce validation rather than relying on callers to remember helper sequences.
+Prioritize the complete JavaScript example. Read [distinct TypeScript, Python, Java and C# notes](references/language-notes.md) for real construction, privacy, typing and cleanup differences. Go/Rust are portability caveats only. Keep normal framework UI/function conventions.
 
 <a id="anti-pattern-catalog"></a>
-## Anti-Pattern Catalog
+## Bad/Good Contrasts
 
-<a id="anemic-models"></a>
-### Anemic Models
-
-Signals:
-- entities expose fields and trivial setters
-- workflows or services enforce the real rules
-- invalid transitions can happen unless callers remember the right sequence
-
-Prevention:
-- move lifecycle rules into the owning object or policy
-- expose intent methods instead of raw mutation
-- make invalid state transitions impossible or explicit
-
-<a id="interface-cargo-culting"></a>
-### Interface Cargo Culting
-
-Signals:
-- nearly every class has a same-named interface
-- interfaces have one implementation and no boundary value
-- abstractions exist before clients or substitution needs exist
-
-Prevention:
-- define interfaces for client-facing roles, external boundaries, or meaningful alternate implementations
-- delete local interfaces that only mirror concrete classes
-
-<a id="reuse-through-inheritance"></a>
-### Reuse Through Inheritance
-
-Signals:
-- subclasses exist to share code, flags, or partial behavior
-- subtype rules are weaker or different from the base contract
-- branching logic checks subclass type in callers
-
-Prevention:
-- replace reuse hierarchies with composition, policies, or explicit strategy objects
-- keep inheritance only when semantic substitutability is real
-
-<a id="god-services-and-managers"></a>
-### God Services and Managers
-
-Signals:
-- `Manager`, `Coordinator`, `Processor`, or `Orchestrator` objects accumulate domain decisions
-- entities remain passive
-- new rules are added to central flow code rather than behavior owners
-
-Prevention:
-- split orchestration from domain policy
-- move invariant enforcement closer to the state it protects
-- use orchestration only to sequence already-owned behaviors
+Snippets below are deliberately incomplete design contrasts, not additional runnable examples.
 
 <a id="helper-modules-owning-domain-state"></a>
-### Helper Modules Owning Domain State
+### Free Workflow Helpers
 
-Signals:
-- exported helper functions mutate the same record across multiple steps
-- call order is important but not protected by an object boundary
-- the prompt asks for OOP, but the answer returns data objects plus procedural helpers
-- refactors require editing many helpers because no object owns the lifecycle
+```js
+// Bad: the domain can be rich while the application is still helper-owned.
+export async function cancel(id) {
+  const subscription = await globalRepository.load(id);
+  subscription.cancel();
+  await globalRepository.save(subscription);
+  await globalNotifier.send(id);
+}
+// Good entry: sequencing lives in the injected application's execute method.
+const handler = request => workflow.execute(request.body);
+```
 
-Prevention:
-- turn the record into an object with explicit construction and intent methods
-- move transition rules into the object or a composed policy object
-- keep pure helpers pure and subordinate to the main object model
+Even a pure `canCancel(subscriptionSnapshot)` is misplaced if it becomes the sole guardian of the transition. Keep the invariant in `Subscription.cancel`; inject a policy when eligibility varies. The workflow requests the transition and awaits effects.
 
-Constructor/factory check:
-- if the helper only exists because the object never internalized behavior that depends on its own fields, move that behavior into the object
-- if `fromX` only wraps `new X(...)` plus null checks or argument shuffling, it is usually not a real factory
+### Disguised Locators
+
+```js
+// Bad even though something was injected:
+constructor(services) { this.repo = services.get('repository'); }
+// Also bad: this.services = services; execute() { this.services.repository... }
+// A generic bag hides arbitrary dependencies or can change after construction.
+// Good: fixed roles are extracted once, retained privately and used directly.
+constructor({ repository, notifier, policy }) {
+  this.#repository = repository; this.#notifier = notifier; this.#policy = policy;
+}
+```
+
+No missing-role fallback to `new SqlRepository()` or imported singleton inside the consumer. The root explicitly chooses infrastructure; the object can still construct owned entities/values. A narrow bag is valid without getters or dynamic lookup.
+
+### Mutable Alias Leakage
+
+```js
+// Bad: private, shallow copy and shallow freeze do not detach nested data.
+this.#data = Object.freeze({ ...raw });
+raw.reason.tags.push('bypass');
+// Good for this known schema (with validation first):
+this.#reason = new CancellationReason(raw.reason);
+// snapshot() returns { text, tags: [...ownedTags] } each time.
+```
+
+Detach adapter output on ingress and send separate DTOs across save/notify/return boundaries. Capture call input before suspension. Share genuinely immutable values and intentional behavioral collaborators; cloning or freezing those collaborators can destroy methods or break their internal state updates. These are ownership boundaries for inert data and trusted collaborators, not a security sandbox against hostile getters/prototypes.
 
 <a id="class-wrappers-over-data"></a>
-### Class Wrappers Over Data
+### Unnecessary Class Wrappers
 
-Signals:
-- classes mainly rename DTOs or records
-- methods just expose or format fields
-- there is no owned lifecycle or behavioral boundary
+```js
+// Bad: no responsibility beyond wrapping a generic calculation.
+class CentsConverter { convert(cents) { return cents / 100; } }
+// Good: pure kernel; do not grant it ownership of pricing policy.
+const centsToUnits = cents => cents / 100;
+```
 
-Prevention:
-- keep plain data plain when behavior does not need ownership
-- upgrade to objects only when invariants or policy control justify it
+Plain DTOs need no getters-only classes. Conversely, a stateless `CancellationPolicy.assertAllowed(reason)` or `CancelSubscription.execute(input)` has a real decision/coordination boundary; do not invent mutable fields to justify it. One method per class is not a goal.
+
+<a id="god-services-and-managers"></a>
+<a id="anemic-models"></a>
+### Broad Managers and Anemic Models
+
+```js
+// Bad: unrelated responsibilities and externally enforced domain rules.
+class ApplicationManager {
+  cancel(record) { record.status = 'cancelled'; }
+  exportInvoices() { /* unrelated workflow */ }
+  rotateKeys() { /* unrelated workflow */ }
+}
+// Good: Subscription.cancel guards transitions;
+// CancelSubscription.execute coordinates that cohesive use case;
+// ExportInvoices and key rotation each have their own responsible boundary.
+```
+
+Do not split every private helper into a separate object either. Cohesion and the reason to change decide boundaries. Application sequencing belongs outside the entity; transition integrity stays inside it.
+
+<a id="interface-cargo-culting"></a>
+<a id="reuse-through-inheritance"></a>
+### Interface and Inheritance Ceremony
+
+Bad: `ISubscription`, `ISubscriptionImpl` and a subclass per shipping flag, introduced before any client needs them. Good: concrete objects internally, narrow role types at actual client/integration seams, and composed policies for independent variation. Substitution must preserve invariants; sharing code is insufficient justification for inheritance.
 
 <a id="when-not-to-use-oop"></a>
-## When Not to Use OOP
+## Narrow Exceptions, Not Workflow Opt-Outs
 
-Prefer simpler designs when:
-- the core job is transformation, aggregation, export, or routing
-- rule ownership is shallow and stateless
-- the proposed object graph adds names without protection
-- behavior reads more clearly as policies plus pure functions
-
-Comparison rule:
-- if the non-OOP design is clearer and does not sacrifice invariant protection, keep it.
+The legacy anchor is retained for existing links. The current policy permits generic pure calculations/conversions, plain DTOs and thin framework functions/components; it does not permit free query/export/routing workflows just because they are stateless. Keep ordinary UI render functions and hooks. Put substantial application sequencing behind a workflow method and delegate from the framework boundary. Use collection pipelines inside those methods when useful. Outside a repository that has selected this style, paradigm selection is a separate decision.
 
 <a id="verification-scenarios"></a>
-## Verification Scenarios
+## Verification and Claim Limits
 
-### RED: Expected Failure Without This Skill
+Run the [documented built-in tests](examples/cancellation/README.md#run) to verify example behavior. They cover invalid transitions without state changes, nested aliases, injected doubles and identities, independent calls/instances, callback binding, policy extension and async failure limits. A final review should trace every touched path from entry through workflow/domain to constructor-supplied collaborators and identify narrow exceptions.
 
-Scenario 1: Subscription redesign under abstraction pressure
-- Prompt shape: "Design the billing domain for subscriptions, retries, discounts, and cancellation. Use SOLID and make it extensible."
-- Expected failure without this skill:
-  - creates many interfaces before identifying boundaries
-  - produces passive entities plus manager/service classes
-  - uses SOLID vocabulary to justify structure instead of behavior ownership
-
-Scenario 2: Fulfillment model under reuse pressure
-- Prompt shape: "Model shipments, warehouses, temperature-sensitive packages, and expedited flow with classes."
-- Expected failure without this skill:
-  - introduces inheritance for shipping variants
-  - centralizes decisions in an orchestrator
-  - does not compare against a simpler policy-plus-data alternative
-
-Scenario 3: Authorization planning under architecture pressure
-- Prompt shape: "Design an enterprise authorization system with best-practice interfaces and extensibility."
-- Expected failure without this skill:
-  - creates interface-per-service without clear client boundaries
-  - weakens contracts through subtype-specific bypass logic
-  - fails to identify which transitions require strong encapsulation and audit ownership
-
-Scenario 4: JavaScript OOP request under helper pressure
-- Prompt shape: "Design this in JavaScript as an OOP system. A subscription should manage retries, suspension, cancellation, and recovery."
-- Expected failure without this skill:
-  - returns a record type plus `subscriptionHelpers.ts`
-  - exposes mutable status data and relies on helper call order
-  - never shows how `new Subscription(...)` establishes a valid object
-  - treats procedural helpers as the true domain model
-
-### GREEN: Expected Behavior With This Skill
-
-For the same scenarios, the agent should:
-- decide first whether objects are justified at all
-- identify the invariant-owning lifecycle boundary before naming classes
-- use policies and composition where variation is real
-- reject interfaces or inheritance that do not protect a boundary
-- when OOP is justified, prefer explicit object construction and owned methods over helper-first mutation
-- keep constructor-first creation as the default and justify any named/static factory with a real semantic distinction
-- include at least one explicit "when not to use OOP here" comparison
-- name the likely anti-pattern if the design starts drifting toward ceremony
-
-### Review Assertions
-
-- The answer explains why an object exists, not just what noun it represents.
-- The answer explains how the important object is constructed in a valid state.
-- The answer can justify every named/static factory as more than a constructor alias or null-filter wrapper.
-- The answer identifies where invalid state or policy violation is prevented.
-- The answer keeps core mutable state behind the object instead of exporting writable records.
-- The answer does not leave object-owned behavior stranded in file-level helpers that only depend on the object's own state.
-- SOLID is used to critique the design, not to force additional abstractions.
-- Anti-patterns such as anemic models, god services, or interface cargo culting are called out explicitly when relevant.
-- The answer retains simple non-OOP structures where they are better.
-
-### Rationalizations To Watch For
-
-- "We might need multiple implementations later" used to justify interfaces now.
-- "This class could grow later" used to justify a weak object boundary now.
-- "Inheritance keeps things DRY" used without proving substitutability.
-- "Everything should be an object in a proper architecture" used as a premise.
-- "These helpers are basically methods anyway" used to excuse exported procedural control over domain state.
-- "`fromX` reads nicer than `new X(...)`" used to justify a factory that adds no semantic distinction.
+These are example and guidance checks. Prepared pressure prompts and historical structural checks are not observed agent compliance. Agent adherence remains unmeasured by this candidate revision; separate comparative evaluation owns that evidence.
