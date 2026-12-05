@@ -41,6 +41,8 @@ Validate construction and reject invalid transitions before changing state. Use 
 
 Allow plain DTOs, generic pure calculation/conversion kernels and normal framework functions/components. Thin entries may translate transport data, establish composition/resource scopes and immediately delegate to a workflow method. Preserve framework UI conventions.
 
+For React, use objects → custom Hook exposing object and display projection → function component. Keep domain truth in its object and publication/subscriptions at the framework boundary; share a feature through Context when needed. See [React with local state, Context or optional scoped Zustand](references/react.md).
+
 Determine ownership **before** granting the pure-function exception: purity does not excuse extracting a domain rule, policy or workflow into external helpers. A domain method may call a generic rounding formula; that formula does not own pricing policy. Pipeline syntax inside a workflow method is fine. Do not wrap each formula, DTO or framework callback in an empty class.
 
 ## Verify the Boundary

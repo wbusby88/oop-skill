@@ -6,6 +6,10 @@ Use the [complete JavaScript example](../examples/cancellation/README.md) as the
 
 `new Type(...)`, `#private` fields and prototype methods provide the example's construction/encapsulation boundary. Preserve a method's receiver with `input => workflow.execute(input)` or `workflow.execute.bind(workflow)` at callback boundaries. Normalize known DTO schemas rather than copying arbitrary graphs. The example's `structuredClone` is limited to inert adapter DTOs; do not clone collaborator instances. Private references and shallow freezing do not detach nested data.
 
+`#field` is native JavaScript syntax enforced by the runtime, not an underscore-style convention. `_field` is convention only. JS can have a public property literally named `private`, but has no `private` access modifier. TypeScript's `private field` modifier is checked by the type checker and erased at runtime; TS also supports `#fields`. Keep `#fields` in plain-JS examples. They do not prevent leaked mutable aliases or form a general security sandbox. See [MDN private elements](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements) and [TypeScript privacy caveats](https://www.typescriptlang.org/docs/handbook/2/classes.html#caveats).
+
+For React, keep function components and Hooks at the framework boundary. See [plain objects with React Hooks, Context and optional Zustand](react.md) for domain-owned truth and immutable display projections, with no application observer API.
+
 The complete `.mjs` examples and tests run with Node's built-in tools. No framework, package manifest or DI container is needed. A creator keeps per-call resources alive until awaited work finishes; injection does not imply `close()` ownership.
 
 ## TypeScript
