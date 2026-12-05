@@ -56,6 +56,36 @@ test('invalid construction and transitions leave valid state unchanged', () => {
   assert.deepEqual(subscription.snapshot(), cancelled('A'));
 });
 
+test('sparse tags reject construction and direct cancellation without changing state', () => {
+  const policy = new SelfServiceCancellationPolicy();
+  for (const tags of [new Array(1), [' user ', , ' other ']]) {
+    const reason = { text: 'ok', tags };
+    assert.throws(() => new CancellationReason(reason), /reason/);
+    const subscription = new Subscription(active('A'), policy);
+    const before = subscription.snapshot();
+    assert.throws(() => subscription.cancel(reason), /reason/);
+    assert.deepEqual(subscription.snapshot(), before);
+  }
+});
+
+test('dense tags normalize and detach across cancellation and snapshot reconstruction', () => {
+  const policy = new SelfServiceCancellationPolicy();
+  for (const [tags, expectedTags] of [[[], []], [[' user ', ' other '], ['user', 'other']]]) {
+    const reason = { text: '  ok  ', tags };
+    const expected = { id: 'A', status: 'cancelled', reason: { text: 'ok', tags: expectedTags } };
+    assert.deepEqual(new CancellationReason(reason).snapshot(), expected.reason);
+    const subscription = new Subscription(active('A'), policy);
+    subscription.cancel(reason);
+    tags.push('input');
+    const snapshot = subscription.snapshot();
+    assert.deepEqual(snapshot, expected);
+    const reconstructed = new Subscription(snapshot, policy);
+    snapshot.reason.tags.push('output');
+    assert.deepEqual(subscription.snapshot(), expected);
+    assert.deepEqual(reconstructed.snapshot(), expected);
+  }
+});
+
 test('policy denial is atomic locally; an alternate policy cannot bypass the transition', async () => {
   const f = fixture();
   const input = request('A');
