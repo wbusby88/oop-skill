@@ -4,7 +4,7 @@ export class CancellationReason {
 
   constructor(raw) {
     if (!raw || typeof raw.text !== 'string' || !raw.text.trim() ||
-        !Array.isArray(raw.tags) || raw.tags.some(tag => typeof tag !== 'string' || !tag.trim())) {
+        !Array.isArray(raw.tags) || [...raw.tags].some(tag => typeof tag !== 'string' || !tag.trim())) {
       throw new Error('invalid cancellation reason');
     }
     this.#text = raw.text.trim();
