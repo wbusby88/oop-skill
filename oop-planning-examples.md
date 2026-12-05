@@ -8,6 +8,7 @@ Use these examples with [the skill](SKILL.md). They apply the repository's selec
 - [Certificate layout ownership](#certificate-layout)
 - [Other domains](#fulfillment-logistics)
 - [Language notes](#language-specific-defaults)
+- [React Hooks, Context and optional Zustand](references/react.md)
 - [Bad/good contrasts](#anti-pattern-catalog)
 - [Narrow exceptions](#when-not-to-use-oop)
 - [Verification limits](#verification-scenarios)
@@ -68,7 +69,7 @@ Pick-path optimization may remain a generic pure algorithm on plain input/output
 <a id="language-specific-defaults"></a>
 ## Language-Specific Defaults
 
-Prioritize the complete JavaScript example. Read [distinct TypeScript, Python, Java and C# notes](references/language-notes.md) for real construction, privacy, typing and cleanup differences. Go/Rust are portability caveats only. Keep normal framework UI/function conventions.
+Prioritize the complete JavaScript example. Read [distinct TypeScript, Python, Java and C# notes](references/language-notes.md) for real construction, privacy, typing and cleanup differences. Go/Rust are portability caveats only. Keep normal framework UI/function conventions. The [React guide](references/react.md) shows the same domain/presenter objects behind a custom Hook with local state, shared Context state or an optional scoped Zustand store; display projections never become editable domain truth.
 
 <a id="anti-pattern-catalog"></a>
 ## Bad/Good Contrasts

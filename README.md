@@ -14,6 +14,7 @@ npx skills add wbusby88/oop-skill --skill object-oriented-programming -y --agent
 - composition near entry, scoped lifetimes and explicit dependency roles
 - private state and detached values across input, adapter and output boundaries
 - narrow exceptions for pure calculations/conversions, DTOs and framework entries/UI
+- plain behavior-owning objects with React Hooks, Context and optional scoped Zustand
 - avoiding helper-owned workflows, locators, broad managers and class/interface ceremony
 
 OOP is the selected policy here, not a universal superiority claim. The runnable example demonstrates behavior and its limits; improved agent adherence remains unmeasured. Historical planning and memory records describe earlier work and remain unchanged.
@@ -31,12 +32,13 @@ See the [example contract](examples/cancellation/README.md) for duplicate-call a
 
 ## Candidate Package Files
 
-This explicit list is the candidate skill package, separate from historical records and any independently maintained evaluation material:
+These 15 files form the candidate skill package, separate from historical records and any independently maintained evaluation material. The [React guide](references/react.md) includes unexecuted JSX integrations; the Node examples above remain dependency-free:
 
 - [SKILL.md](SKILL.md)
 - [README.md](README.md)
 - [oop-planning-examples.md](oop-planning-examples.md)
 - [references/language-notes.md](references/language-notes.md)
+- [references/react.md](references/react.md)
 - [examples/cancellation/README.md](examples/cancellation/README.md)
 - [examples/cancellation/main.mjs](examples/cancellation/main.mjs)
 - [examples/cancellation/entry.mjs](examples/cancellation/entry.mjs)
