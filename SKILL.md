@@ -10,7 +10,7 @@ Honor the selected object style throughout the touched application paths: small 
 ## Work in the Repository
 
 1. Inspect representative neighboring domain, workflow, adapter, composition and entry code plus affected call sites before designing. Identify the authorized change boundary.
-2. Map responsibilities to owners: domain invariants, application sequencing, policy variation and external effects. Choose one consistent construction/collaboration convention for touched paths.
+2. Map responsibilities to owners: domain invariants, application sequencing, policy variation and external effects. Preserve sound native framework DI and lifetime conventions; choose a consistent construction convention within each kind of object.
 3. Follow sound local conventions. If a local convention violates the selected policy, identify the conflict and make a bounded correction or report it; never copy it silently or authorize a whole-repository rewrite.
 4. Implement the smallest cohesive objects, then trace the result from entry through workflow, domain and collaborators. Inspect extensions and call sites as well as the showcase class.
 
@@ -27,11 +27,13 @@ A workflow object can be justified by collaborator binding and sequencing alone.
 
 ## Construction and Collaboration
 
-- Use ordinary constructors for ordinary valid creation. Factories need distinct parsing, rehydration or acquisition semantics; avoid `create`/`fromOptional` aliases for `new` plus null checks.
+- Use ordinary constructors for ordinary valid domain/entity/value creation; preserve framework-managed construction for registered collaborators. Factories need distinct parsing, rehydration, acquisition or framework composition semantics; avoid `create`/`fromOptional` aliases for `new` plus null checks.
 - Supply stable behavioral collaborator **objects** through constructors. Explicit parameters or narrow, named dependency bags are valid; generic `services`, registries, dynamic lookup, hidden singletons and arbitrary infrastructure defaults are not.
-- Compose concrete adapters, policies and workflows near application entry. Objects may construct owned entities/values and DTOs; this rule does not ban ordinary `new` inside methods.
-- Distinguish validated/copied values and configuration from collaborators, and per-call inputs/resources from stable dependencies. Keep request data local to a method; use per-call resources or a correctly scoped object graph. A long-lived consumer must not retain a shorter-lived dependency.
+- Compose concrete adapters, policies and workflows near application entry, including native module/provider configuration. Let established framework DI create and supply managed collaborators. Objects may construct owned entities/values and DTOs; this rule does not ban ordinary `new` inside methods.
+- Distinguish validated/copied values and configuration from collaborators, and per-call inputs/resources from stable dependencies. Keep request data local to a method; use per-call resources or a correctly scoped object graph. Do not retain a resource beyond its valid scope. Framework transient injection into a singleton is supported, but does not mean a fresh dependency per method call.
 - Injection does not transfer cleanup ownership. The creator/framework scope keeps borrowed resources alive through awaited completion and closes what it owns.
+
+For NestJS, preserve native constructor injection and module/provider wiring. Registered provider factories are legitimate composition callbacks; their role is to connect collaborators, while workflow methods own business sequencing. Do not rebuild the managed infrastructure graph or register every domain value as a provider. See the paired [Without NestJS / With NestJS cancellation example](references/nestjs.md).
 
 ## Protect Owned Data
 

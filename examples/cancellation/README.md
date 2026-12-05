@@ -15,14 +15,14 @@ The commands use ES modules, `structuredClone`, built-in assertions and Node's t
 
 ## Objects and Interfaces
 
-- [main.mjs](main.mjs) is the composition root. It creates concrete adapters, policy and application object, then registers a thin callback. A real app's root belongs next to its entry/bootstrap.
+- [main.mjs](main.mjs) is this dependency-free example's composition root. It creates concrete adapters, policy and application object, then registers a thin callback. A real app's composition belongs near entry/bootstrap, including native framework module/provider configuration.
 - [entry.mjs](entry.mjs) illustrates a framework-required function: transport extraction then delegation. Framework UI render functions/hooks also retain their normal forms.
 - [cancel-subscription.mjs](cancel-subscription.mjs) binds the fixed `{ repository, notifier, policy }` roles through its constructor. `execute({ id, reason })` owns sequencing, with no per-call state on the instance.
 - [domain.mjs](domain.mjs) validates `Subscription({ id, status, reason }, policy)` immediately. Status is `active` with null reason, or `cancelled` with a valid reason. `cancel(reason)` permits only active → cancelled. `CancellationReason` validates nonblank text and an array of nonblank string tags, normalizes them and detaches nested data. Snapshots are plain mutable DTOs, detached from the owner.
 - [policy.mjs](policy.mjs) denies the illustrative `review-required` tag for self-service. It is a synchronous trusted object: `assertAllowed(reason)` returns normally or throws before domain mutation. Substituting policy changes eligibility, never the domain's transition rule. Do not inject an async policy into this synchronous contract.
 - [adapters.mjs](adapters.mjs) implements `repository.load(id)`, `repository.save(snapshot)` and `notifier.send(snapshot)` as async methods. `load` supplies a snapshot; missing IDs reject. Save/notification receive separate DTOs. These memory/recording adapters are explicit demo choices, not consumer defaults. They clone their own inputs and outputs.
 
-The workflow constructs owned values/entities and invokes domain methods. Domain class imports are not hidden infrastructure. Collaborator objects retain identity and method receivers; the constructor validates method availability, not semantic correctness. No container/interface-per-class or artificial business state is required.
+The workflow constructs owned values/entities and invokes domain methods. Domain class imports are not hidden infrastructure. Collaborator objects retain identity and method receivers; the constructor validates method availability, not semantic correctness. No container/interface-per-class or artificial business state is required by this dependency-free example. In NestJS, retain native constructor injection and module/provider wiring; the paired [Without NestJS / With NestJS guide](../../references/nestjs.md) preserves the same domain construction, sequencing and failure limits.
 
 ## Ownership and Lifetimes
 

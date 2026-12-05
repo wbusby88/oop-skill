@@ -10,7 +10,7 @@ Use the [complete JavaScript example](../examples/cancellation/README.md) as the
 
 For React, keep function components and Hooks at the framework boundary. See [plain objects with React Hooks, Context and optional Zustand](react.md) for domain-owned truth and immutable display projections, with no application observer API.
 
-The complete `.mjs` examples and tests run with Node's built-in tools. No framework, package manifest or DI container is needed. A creator keeps per-call resources alive until awaited work finishes; injection does not imply `close()` ownership.
+The complete `.mjs` examples and tests run with Node's built-in tools. These dependency-free examples need no framework, package manifest or DI container; that does not prescribe avoiding an existing container. A creator keeps per-call resources alive until awaited work finishes; injection does not imply `close()` ownership.
 
 ## TypeScript
 
@@ -39,6 +39,8 @@ class CancelSubscription {
 ```
 
 Use structural role types where clients need them, or concrete collaborator types internally. `private` and `readonly` checks constrain TypeScript callers during checking; they do not validate untrusted runtime input, deep-freeze data or supply JS runtime privacy. `#private` supplies the runtime field boundary. Runtime validation, detached snapshots, awaited resource scopes and callback binding still apply. Compile with the repository's actual compiler/target before claiming type safety. See the [TypeScript class documentation](https://www.typescriptlang.org/docs/handbook/2/classes.html#caveats).
+
+The role-typing excerpt above is framework-independent, not Nest runtime registration guidance. For NestJS, preserve native class-token injection and the supported metadata-emitting compiler pipeline; interfaces and type-only imports disappear at runtime. See [NestJS integration](nestjs.md) for complete bindings and optional custom tokens.
 
 ## Python
 

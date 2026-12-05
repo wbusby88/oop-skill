@@ -5,6 +5,7 @@ Use these examples with [the skill](SKILL.md). They apply the repository's selec
 ## Navigation
 
 - [Complete JavaScript workflow](#billing-subscriptions)
+- [Without NestJS / With NestJS: the same cancellation](references/nestjs.md)
 - [Certificate layout ownership](#certificate-layout)
 - [Other domains](#fulfillment-logistics)
 - [Language notes](#language-specific-defaults)
@@ -29,7 +30,7 @@ The [runnable cancellation example](examples/cancellation/README.md) spans compo
 
 `CancelSubscription` stores only stable collaborator references. Each call keeps its ID, reason and loaded subscription local, so independent IDs do not overwrite a shared operation slot. It captures input before its first `await`. Each save, notification and return receives a separate snapshot. The domain validates its own input even when called outside this workflow.
 
-The constructor's explicit `{ repository, notifier, policy }` bag names a fixed set of roles. It is not a locator. Imports of domain/value classes are valid owned construction; infrastructure is supplied by the root. No DI container or interface-per-class is needed. Adapters deliberately retain their identity and receivers.
+The constructor's explicit `{ repository, notifier, policy }` bag names a fixed set of roles. It is not a locator. Imports of domain/value classes are valid owned construction; infrastructure is supplied by the root. This dependency-free example needs no DI container or interface per class. Its manual application-root wiring is not a prescription for NestJS: retain native module/provider composition and constructor injection there. Ordinary per-operation domain construction stays the same; see the paired [Without NestJS / With NestJS versions](references/nestjs.md). Adapters deliberately retain their identity and receivers.
 
 The example rejects sequential repeat cancellation. Save precedes notification, but a rejection may follow persistence, and overlapping calls for the same ID can send two notifications. These are documented, tested limits, not reliable delivery or transaction guarantees. See the [contract](examples/cancellation/README.md#failure-and-duplicate-call-semantics).
 
