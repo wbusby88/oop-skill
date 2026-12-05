@@ -12,6 +12,7 @@ npx skills add wbusby88/oop-skill --skill object-oriented-programming -y --agent
 
 - consistent object boundaries across touched application paths
 - composition near entry, scoped lifetimes and explicit dependency roles
+- native NestJS class-token injection with domain-owned invariants and method-owned workflows
 - private state and detached values across input, adapter and output boundaries
 - narrow exceptions for pure calculations/conversions, DTOs and framework entries/UI
 - plain behavior-owning objects with React Hooks, Context and optional scoped Zustand
@@ -30,15 +31,18 @@ node --test examples/cancellation/workflow.test.mjs examples/certificate-text-el
 
 See the [example contract](examples/cancellation/README.md) for duplicate-call and partial-failure semantics, the [contrasts](oop-planning-examples.md) for ownership decisions, and the [language notes](references/language-notes.md) for translation and compilation limits.
 
+For the same cancellation use case [without and with NestJS](references/nestjs.md), compare manual root wiring with native class-token injection, modules and a thin controller. The Nest TypeScript excerpts are **UNCOMPILED/UNEXECUTED**.
+
 ## Candidate Package Files
 
-These 15 files form the candidate skill package, separate from historical records and any independently maintained evaluation material. The [React guide](references/react.md) includes unexecuted JSX integrations; the Node examples above remain dependency-free:
+These 16 files form the candidate skill package, separate from historical records and any independently maintained evaluation material. The [React guide](references/react.md) includes unexecuted JSX integrations; the Node examples above remain dependency-free:
 
 - [SKILL.md](SKILL.md)
 - [README.md](README.md)
 - [oop-planning-examples.md](oop-planning-examples.md)
 - [references/language-notes.md](references/language-notes.md)
 - [references/react.md](references/react.md)
+- [references/nestjs.md](references/nestjs.md)
 - [examples/cancellation/README.md](examples/cancellation/README.md)
 - [examples/cancellation/main.mjs](examples/cancellation/main.mjs)
 - [examples/cancellation/entry.mjs](examples/cancellation/entry.mjs)
